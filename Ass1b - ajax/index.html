@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>User Registration</title>
+    </head>
+    <body>
+        <h2>User registration form</h2>
+        <form id="userform">
+            Name: <input type="text" id="name" required><br><br>
+            Email <input type="email" id="email" required><br><br>
+            <button type="submit">Submit Form</button>
+        </form>
+    </body>
+    <br>
+
+    <a href="user.html">View users</a>
+
+<script>
+document.getElementById("userform").onsubmit = function(e) {
+    e.preventDefault();
+
+    const user = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value
+    };
+
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", "saveuser", true);
+    xhr.setRequestHeader("Content-Type", "application/json");
+
+    xhr.onload = function() {
+        console.log("AJAX response:", xhr.status);
+    };
+
+    xhr.onerror = function() {
+        console.log("AJAX failed");
+    };
+
+    xhr.send(JSON.stringify(user));
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+    users.push(user);
+    localStorage.setItem("users", JSON.stringify(users));
+
+    alert("User saved!");
+    document.getElementById("userform").reset();
+};
+</script>
+
+</html>
